@@ -6,12 +6,13 @@ import Editor from './Editor';
 import { galleryHref } from './filters';
 import Notes from './Notes';
 import { CodePanel, PromptPanel } from './PromptPanel';
+import ShowcasePanel, { ShowcaseAbout } from './ShowcasePanel';
 import SandboxFrame from './SandboxFrame';
 import ScaledFrame from './ScaledFrame';
 import Segmented from './Segmented';
 import StatusControl, { ClaimControl, History } from './StatusBlock';
 import Tabs, { TabPanel } from './Tabs';
-import { useMe, useWorkState } from './workflow';
+import { statusOf, useMe, useStates, useWorkState } from './workflow';
 
 const icon = (path: ReactNode) => (
   <svg className="g-seg__icon" viewBox="0 0 16 16" aria-hidden="true">{path}</svg>
@@ -42,7 +43,7 @@ function Preview({ entry, code, label }: { entry: Entry; code?: Code; label?: st
   const [data, setData] = useState<Data>('optimal');
   const src = previewHref(entry) + (data === 'extreme' ? '&worst=1' : '');
   const title = `${entry.title} live preview`;
-  const hasData = !code || !!code.preview;
+  const hasData = SHOW_REVIEW && (!code || !!code.preview);
   const frame = (width: number, height: number, maxScale?: number, grow?: boolean) =>
     code ? (
       <SandboxFrame key={device} name={entry.name} code={code} title={title} width={width} height={height} maxScale={maxScale} grow={grow} worst={data === 'extreme'} />
@@ -58,7 +59,7 @@ function Preview({ entry, code, label }: { entry: Entry; code?: Code; label?: st
         {code ? (
           label && <span className="g-pill g-pill--edited">{label}</span>
         ) : (
-          <a className="g-link g-preview__open" href={src} target="_blank" rel="noreferrer">
+          SHOW_REVIEW && <a className="g-link g-preview__open" href={src} target="_blank" rel="noreferrer">
             Open full page ↗
           </a>
         )}
@@ -182,7 +183,9 @@ function useCode(name: string) {
 }
 
 export default function Detail({ name }: { name: string }) {
-  const { entries } = useCatalog();
+  const { entries: all } = useCatalog();
+  const states = useStates();
+  const entries = SHOW_REVIEW ? all : all.filter((e) => e.name === name || statusOf(states[e.name]) !== 'rejected');
   const me = useMe();
   const work = useWorkState(name);
   const { saved, setSaved, current } = useCode(name);
@@ -239,6 +242,8 @@ export default function Detail({ name }: { name: string }) {
         onSaved={onSaved}
         onClose={isNew ? undefined : close}
       />
+    ) : !SHOW_REVIEW ? (
+      <ShowcasePanel entry={entry} code={current} />
     ) : (
       <Panel
         entry={entry}
@@ -262,12 +267,13 @@ export default function Detail({ name }: { name: string }) {
           {isNew && <div className="g-detail__controls">{kit}</div>}
         </div>
         {work.error && <p className="g-editor__notice g-editor__notice--bad" role="alert">{work.error}</p>}
-        {metaLine(entry) && <p className="g-card__meta">{metaLine(entry)}</p>}
-        {entry.job && <p className="g-detail__job">{entry.job}</p>}
+        {SHOW_REVIEW && metaLine(entry) && <p className="g-card__meta">{metaLine(entry)}</p>}
+        {SHOW_REVIEW && entry.job && <p className="g-detail__job">{entry.job}</p>}
+        {!SHOW_REVIEW && <ShowcaseAbout entry={entry} />}
       </header>
-      <div className="g-detail__layout">
+      <div className={`g-detail__layout${SHOW_REVIEW ? '' : ' g-detail__layout--showcase'}`}>
         {(!isNew || previewCode) && (
-          <Preview entry={entry} code={previewCode} label={draft ? 'Unsaved preview' : saved ? 'Edited' : undefined} />
+          <Preview entry={entry} code={previewCode} label={draft ? 'Unsaved preview' : SHOW_REVIEW && saved ? 'Edited' : undefined} />
         )}
         {SHOW_REVIEW && !isNew && <Notes name={name} />}
         {side}

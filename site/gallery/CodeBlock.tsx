@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 
 type CopyState = 'idle' | 'copied' | 'failed';
 
-async function copyText(text: string) {
+export async function copyText(text: string) {
   try {
     await navigator.clipboard.writeText(text);
     return true;

@@ -2,10 +2,11 @@ import { defineConfig, type Plugin } from 'vite';
 import { readFileSync, readdirSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import react from '@vitejs/plugin-react';
+import { fileURLToPath } from 'node:url';
 
 const DISPLAY_KEYS = [
   'display_name', 'category', 'tier', 'job', 'visitor_action', 'owner_settings', 'site_types',
-  'mobile', 'motion', 'art_direction', 'status',
+  'mobile', 'motion', 'art_direction', 'status', 'selectable_parts', 'thumbnail',
 ];
 
 // Public builds ship only the fields the gallery displays (no notes, provenance or scores)
@@ -19,7 +20,7 @@ const publicMeta = (): Plugin => ({
   },
 });
 
-const COMPONENTS_DIR = new URL('../components/', import.meta.url).pathname;
+const COMPONENTS_DIR = fileURLToPath(new URL('../components/', import.meta.url));
 const ASSET_DIRS = ['images', 'fonts'];
 const ASSET_PREFIX = '/component-assets/';
 

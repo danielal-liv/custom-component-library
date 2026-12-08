@@ -412,3 +412,40 @@ a.g-btn--ghost { color: var(--g-text); }
 .g-claim__btn:disabled { opacity: 0.5; cursor: default; }
 
 .g-panel__actions { display: flex; align-items: center; gap: 8px; }
+
+/* Public showcase: intro, type filters, component side panel, try-it-out page */
+.g-header__intro { flex-basis: 100%; padding-right: max(0px, calc(100% - 680px)); margin-top: 6px; color: var(--g-text-2); font-size: 16px; line-height: 1.55; }
+
+.g-tagbar { display: flex; flex-wrap: wrap; gap: 8px; }
+.g-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: inherit; font-size: 13.5px; font-weight: 500; color: var(--g-text-2); text-decoration: none;
+  background: var(--g-surface); border: 1px solid var(--g-border-strong); border-radius: 999px;
+  padding: 6px 14px; cursor: pointer; white-space: nowrap; transition: background-color 0.15s ease, color 0.15s ease;
+}
+.g-tag:hover:not(:disabled) { color: var(--g-text); background: var(--g-surface-2); }
+.g-tag:disabled { opacity: 0.4; cursor: default; }
+.g-tag[aria-pressed='true'] { color: var(--g-on-accent); background: var(--g-accent-solid); border-color: var(--g-accent-solid); }
+.g-tag__count { font-size: 12px; color: var(--g-text-3); font-variant-numeric: tabular-nums; }
+.g-tag[aria-pressed='true'] .g-tag__count { color: rgb(255 255 255 / 0.75); }
+
+.g-showcase { display: flex; flex-direction: column; gap: 24px; }
+.g-showcase__ctas { display: grid; gap: 10px; }
+.g-cta { justify-content: center; width: 100%; padding: 12px 18px; font-size: 15px; }
+.g-btn--ghost.g-cta { padding: 11px 18px; font-size: 15px; }
+.g-showcase__about { display: grid; gap: 14px; margin-top: 4px; }
+.g-showcase__tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.g-tag--link { font-size: 13px; padding: 5px 12px; }
+.g-tag--link:hover { color: var(--g-text); background: var(--g-surface-2); }
+.g-showcase__code { padding-top: 4px; border-top: 1px solid var(--g-border); }
+
+.g-try { min-height: 100vh; background: #fff; }
+
+/* Showcase component page: the buttons line up with the top of the preview, not its toolbar */
+@media (min-width: 1100px) {
+  .g-detail__layout--showcase { grid-template-areas: 'bar .' 'stage side'; row-gap: 12px; }
+  .g-detail__layout--showcase > .g-preview { display: contents; }
+  .g-detail__layout--showcase .g-preview__bar { grid-area: bar; margin-bottom: 0; }
+  .g-detail__layout--showcase .g-stage { grid-area: stage; position: sticky; top: 24px; }
+  .g-detail__layout--showcase > .g-showcase { grid-area: side; }
+}

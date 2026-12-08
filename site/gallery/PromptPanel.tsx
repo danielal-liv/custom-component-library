@@ -5,7 +5,7 @@ import CodeBlock from './CodeBlock';
 const lowerFirst = (s: string) => s[0].toLowerCase() + s.slice(1);
 const withNewline = (s: string) => (s.endsWith('\n') ? s : `${s}\n`);
 
-const buildPrompt = (entry: Entry, code: Code) =>
+export const buildPrompt = (entry: Entry, code: Code) =>
   `Create a custom element called "${entry.title}". Build it exactly as this React reference (same look, behavior and defaults).\n\n` +
   `The site owner must be able to change: ${entry.ownerSettings.map(lowerFirst).join(', ')}. Add other settings if they help.\n\n` +
   (entry.selectableParts.length
