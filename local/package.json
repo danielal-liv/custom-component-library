@@ -1,0 +1,14 @@
+{
+  "name": "ccl-local",
+  "private": true,
+  "description": "Runs the gallery on your own computer with a built-in database. See LOCAL-SETUP.md.",
+  "type": "module",
+  "scripts": {
+    "start": "node start.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@electric-sql/pglite-socket": "^0.3.1",
+    "pg": "^8.23.1"
+  }
+}
